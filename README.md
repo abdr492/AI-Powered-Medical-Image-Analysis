@@ -1,6 +1,18 @@
 
 # AI-Powered Medical Image Analysis - Pneumonia Detection
 
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-green?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Pygame](https://img.shields.io/badge/Pygame-2.6-red?logo=pygame&logoColor=white)](https://www.pygame.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.x-purple?logo=opencv&logoColor=white)](https://opencv.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-orange?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen)](https://github.com/abdr492/AI-Based-Autonomous-Navigation-System)
+[![GitHub Stars](https://img.shields.io/github/stars/abdr492/AI-Based-Autonomous-Navigation-System?style=flat)](https://github.com/abdr492/AI-Based-Autonomous-Navigation-System/stargazers)
+[![Code Quality](https://img.shields.io/badge/Code%20Quality-A-brightgreen)](https://github.com/abdr492/AI-Based-Autonomous-Navigation-System)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-May%202026-blue)](https://github.com/abdr492/AI-Based-Autonomous-Navigation-System)
+</p>
+
 This project implements an AI system using a **Convolutional Neural Network (CNN)** to detect **Pneumonia** from **Chest X-Ray images**.
 It follows the step-by-step implementation guide:
 1.  **Data Loading**: Automatically loads and previews X-ray images.
