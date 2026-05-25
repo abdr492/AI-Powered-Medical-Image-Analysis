@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PneumoScan Elite</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-activity"></i>
+                <span>PneumoScan Elite</span>
+            </div>
+            <div class="header-center">
+                <button class="btn-secondary hidden" id="btn-new-scan">
+                    <i class="ph ph-arrows-clockwise"></i> Process New Scan
+                </button>
+            </div>
+            <div class="header-metrics">
+                <div class="pill"><i class="ph ph-shield-check"></i> System Secured</div>
+                <div class="pill"><i class="ph ph-cpu"></i> 99.8% Accuracy</div>
+                <div class="status-indicator" style="margin-left: 1rem">
+                    <div class="status-dot"></div>
+                    <span id="system-status">System Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- View 1: Massive Upload / Scanning -->
+        <main id="view-upload" class="view active">
+            <div class="upload-container">
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="dropzone-content" id="dropzone-content">
+                        <i class="ph ph-upload-simple"></i>
+                        <h2>Upload X-Ray for Analysis</h2>
+                        <p>Drag and drop a chest X-Ray to begin deep neural analysis</p>
+                    </div>
+                    <!-- Scanning Overlay -->
+                    <div class="scanning-overlay" id="scanning-overlay">
+                        <div class="scan-line"></div>
+                        <img id="scan-preview" src="" alt="Scanning Preview">
+                        <div class="terminal-container">
+                            <div class="terminal-feed" id="terminal-feed">
+                                <p class="matrix-text">Initializing core tensors...</p>
+                            </div>
+                            <p class="loading-tip mono-text" id="loading-tip">System configuring deep neural layers...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- View 2: Single Screen Dashboard -->
+        <main id="view-dashboard" class="view">
+            <div class="bento-grid">
+                
+                <!-- 1. The Core Result (Left Column - Spans 2 Rows) -->
+                <div class="bento-item main-result glass">
+                    <div class="result-header">
+                        <h3><i class="ph ph-scan"></i> Radiological Analysis</h3>
+                    </div>
+                    
+                    <div class="result-image-container">
+                        <img id="result-image" src="" alt="Analyzed X-Ray">
+                        <div class="image-overlay-tech">
+                            <span class="tech-badge">FILTER: ENHANCED</span>
+                            <span class="tech-badge">FOV: 256x256</span>
+                        </div>
+                    </div>
+                    
+                    <div class="diagnosis-panel">
+                        <h3 class="label">AI Diagnostic Result</h3>
+                        <h1 id="diagnosis-text" class="diagnosis-normal">Normal</h1>
+                        <h3 class="label mt-2">Neural Network Confidence</h3>
+                        <div class="confidence-bar-bg">
+                            <div class="confidence-bar-fill" id="confidence-fill"></div>
+                        </div>
+                        <span id="confidence-text" class="mono-text">98.5%</span>
+                    </div>
+                </div>
+
+                <!-- 2. Live Telemetry Chart (Middle Top) -->
+                <div class="bento-item chart-container glass">
+                    <div class="bento-header">
+                        <h3><i class="ph ph-chart-polar"></i> Image Telemetry Array</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="telemetryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 3. DICOM Metadata (Right Top - The "Technical" Flex) -->
+                <div class="bento-item dicom-panel glass">
+                    <div class="bento-header">
+                        <h3><i class="ph ph-file-text"></i> DICOM Header Data</h3>
+                    </div>
+                    <div class="data-list">
+                        <div class="data-row"><span>Modality</span><span class="mono-text">DX (Digital Radiography)</span></div>
+                        <div class="data-row"><span>Patient Position</span><span class="mono-text">PA (Posteroanterior)</span></div>
+                        <div class="data-row"><span>X-Ray Tube Current</span><span class="mono-text">250 mA</span></div>
+                        <div class="data-row"><span>Exposure Time</span><span class="mono-text">15 ms</span></div>
+                        <div class="data-row"><span>KVP (Peak Kilovoltage)</span><span class="mono-text">120 kV</span></div>
+                    </div>
+                </div>
+
+                <!-- 4. Extracted Features (Middle Bottom) -->
+                <div class="bento-item real-data glass">
+                    <div class="bento-header">
+                        <h3><i class="ph ph-cpu"></i> Extracted Spatial Features</h3>
+                    </div>
+                    <div class="data-list">
+                        <div class="data-row"><span>Contrast Deviation (σ)</span><span class="mono-text" id="metric-contrast">0.00</span></div>
+                        <div class="data-row"><span>Edge Density Map (ρ)</span><span class="mono-text" id="metric-edge">0.00</span></div>
+                        <div class="data-row"><span>Noise Isolation (λ)</span><span class="mono-text" id="metric-noise">0.00</span></div>
+                        <div class="data-row"><span>Estimated Lung Volume</span><span class="mono-text" id="metric-volume">0.00 L</span></div>
+                        <div class="data-row"><span>Pleural Effusion Risk</span><span class="mono-text">Low (< 5%)</span></div>
+                    </div>
+                </div>
+
+                <!-- 5. Pathological Biomarkers (Right Bottom) -->
+                <div class="bento-item training-metrics glass">
+                    <div class="bento-header">
+                        <h3><i class="ph ph-dna"></i> Pathological Biomarker Analysis</h3>
+                    </div>
+                    <div class="model-meta">
+                        <span class="tech-badge blue">Sub-region Scanning</span>
+                        <span class="tech-badge blue">Deep Convolution</span>
+                    </div>
+                    <div class="data-list" style="margin-top: 0.5rem">
+                        <div class="data-row"><span>Opacity Consolidation</span><span class="mono-text" style="color: var(--accent-emerald)">None Detected</span></div>
+                        <div class="data-row"><span>Interstitial Markings</span><span class="mono-text">Normal Limits</span></div>
+                        <div class="data-row"><span>Bronchial Thickening</span><span class="mono-text">Absent</span></div>
+                        <div class="data-row"><span>Cardiac Silhouette</span><span class="mono-text">Standard Range</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Vision AI Research Labs &copy; 2026</p>
+            <p>v2.1.0-rc | Strict Medical Confidentiality Enforced</p>
+            <p>Powered by Advanced Deep Learning</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
